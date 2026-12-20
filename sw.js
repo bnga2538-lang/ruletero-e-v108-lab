@@ -1,5 +1,5 @@
-const CACHE = 'ruletero-e-v108-lab';
-const FILES = ['./', './index.html', './app.js?revision=serie-e-108-lab',
+const CACHE = 'ruletero-e-v108-lab-inicio01';
+const FILES = ['./', './index.html', './app.js?revision=serie-e-108-lab-inicio01',
   './lab.mjs', './motor106.mjs', './manifest-e-plus.webmanifest', './e-plus-192.png', './e-plus-512.png'];
 
 self.addEventListener('install', event => {
@@ -7,7 +7,7 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys
-    .filter(key => key.startsWith('ruletero-e-v108-lab-') && key !== CACHE)
+    .filter(key => (key === 'ruletero-e-v108-lab' || key.startsWith('ruletero-e-v108-lab-')) && key !== CACHE)
     .map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
