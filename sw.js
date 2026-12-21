@@ -1,5 +1,5 @@
-const CACHE = 'ruletero-e-v108-lab-inicio01';
-const FILES = ['./', './index.html', './app.js?revision=serie-e-108-lab-inicio01',
+const CACHE = 'ruletero-e-v108-lab-pano02';
+const FILES = ['./', './index.html', './app.js?revision=serie-e-108-lab-pano02',
   './lab.mjs', './motor106.mjs', './manifest-e-plus.webmanifest', './e-plus-192.png', './e-plus-512.png'];
 
 self.addEventListener('install', event => {
