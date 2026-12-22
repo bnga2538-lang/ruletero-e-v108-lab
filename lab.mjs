@@ -8,8 +8,13 @@ export function validateThreshold(value) {
   return value;
 }
 export const D6_OFFSETS = Object.freeze([11,12,13,14,15,16]);
+const D6_OFFSETS_EU = Object.freeze([4,5,6,7,8,9]);
 export const D6_SCALE = Object.freeze([1,1,1,1,2,2,2,3,3,4,5,6,7,8,10,12,14,17,21,25,30,36,43,52]);
 export const INITIAL_BANK = 500;
+
+export function d6OffsetsForWheel(mode) {
+  return mode==='EU' ? D6_OFFSETS_EU : D6_OFFSETS;
+}
 
 export function d6Proposal(previous, mode, step) {
   if (previous === undefined) return null;
@@ -19,7 +24,7 @@ export function d6Proposal(previous, mode, step) {
   if (index < 0 || !unit) throw new Error('Referencia o paso D6 inválido');
   return {
     family:'D6', id:'D6', k:6, step, unit, exposure:6*unit,
-    nums:D6_OFFSETS.map(offset => wheel[(index+offset)%wheel.length]),
+    nums:d6OffsetsForWheel(mode).map(offset => wheel[(index+offset)%wheel.length]),
   };
 }
 

@@ -1,5 +1,5 @@
 import {color, pockets, limits, replayDozens, shadowDecision, wheelOrder} from './motor106.mjs';
-import {VERSION, INITIAL_BANK, D6_OFFSETS, D6_SCALE, DEFAULT_THRESHOLD, validateThreshold, replayLab} from './lab.mjs';
+import {VERSION, INITIAL_BANK, d6OffsetsForWheel, D6_SCALE, DEFAULT_THRESHOLD, validateThreshold, replayLab} from './lab.mjs?revision=serie-e-108-lab-d6eu01';
 const cls = color;
 const $=id=>document.getElementById(id);
 const KEY='ruletero-e-v108-lab-session';
@@ -158,7 +158,7 @@ function download(name,data,mime){
 function exportSession(saved){
   const computed=replayLab(saved.hist,saved.mode,{neuralActive:saved.neuralActive,threshold:saved.threshold});
   return {...saved,exportedAt:stamp(),wheelOrder:[...wheelOrder[saved.mode]],
-    parameters:{threshold:11,d6Threshold:saved.threshold,d6Offsets:D6_OFFSETS,d6Scale:D6_SCALE,mode:'sin_limite',displayBank:INITIAL_BANK},
+    parameters:{threshold:11,d6Threshold:saved.threshold,d6Offsets:d6OffsetsForWheel(saved.mode),d6Scale:D6_SCALE,mode:'sin_limite',displayBank:INITIAL_BANK},
     rows:computed.rows.map(row=>({...row,recordedAt:saved.spinTimes[row.spin-1]??null})),
     summaries:computed.summaries,pending:computed.pending};
 }
